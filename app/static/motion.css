@@ -1,0 +1,41 @@
+/* Atlas World 6.1: motion layer. All interactive geometry remains in app.js. */
+:root{--motion-ease:cubic-bezier(.2,.75,.25,1)}
+.atlas-dialog[open]:not(.world-fullscreen){animation:atlasModalIn .32s var(--motion-ease) both}
+.atlas-dialog[open]::backdrop{animation:atlasBackdrop .28s ease-out both}
+@keyframes atlasModalIn{from{opacity:0;translate:0 14px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+@keyframes atlasBackdrop{from{opacity:0}to{opacity:1}}
+/* The carousel owns its transforms; only the inner cover reacts to hovering. */
+.wheel-stage{cursor:grab;touch-action:pan-y}.wheel-stage.is-dragging,.wheel-stage.is-dragging *{cursor:grabbing!important}
+.wheel-stage.is-dragging .orbit-cover{transform:none!important;filter:none!important}
+.wheel-book .orbit-cover{transition:transform .38s var(--motion-ease),filter .38s ease}
+.wheel-floor i{box-shadow:0 0 20px #d9bd8220}.wheel-glow{animation:wheelGlow 5s ease-in-out infinite alternate}
+@keyframes wheelGlow{from{opacity:.55;scale:.96}to{opacity:1;scale:1.07}}
+.world-shelf-arrive .wheel-book{animation:atlasRise .58s var(--motion-ease) both;animation-delay:0s}
+@keyframes atlasRise{from{translate:0 32px;scale:.84;filter:blur(2px)}to{translate:0 0;scale:1;filter:blur(0)}}
+.shelf-volume{transition:transform .36s var(--motion-ease),filter .28s,box-shadow .28s!important}
+@media(hover:hover) and (pointer:fine){.shelf-button:hover .shelf-volume,.shelf-button:hover .shelf-volume:nth-child(2n){transform:translateY(-5px) rotate(var(--tilt));filter:brightness(1.04)}.shelf-button .shelf-volume:hover{transform:translateY(-25px) rotate(-3deg) scale(1.04)!important;z-index:3;filter:brightness(1.24);box-shadow:0 0 20px #e7c38455,6px 10px 15px #0009}.shelf-button .shelf-volume:hover .physical-ribbon,.wheel-book:hover .physical-ribbon{animation:ribbonSway .65s ease-in-out both}}
+@keyframes ribbonSway{0%,100%{transform:rotate(3deg)}35%{transform:rotate(-12deg)}65%{transform:rotate(8deg)}}
+/* Fly from the actual cover position, then expose both sides of the leaf. */
+.book-flight[open]{background:transparent!important;pointer-events:auto;perspective:1400px;isolation:isolate}
+.book-flight::backdrop{background:#0a1115a0;backdrop-filter:blur(7px);animation:atlasBackdrop .4s both}
+.flight-aura{background:radial-gradient(ellipse at 50% 48%,#e4b96a38,transparent 55%);animation:flightAura61 1.55s both}
+.flight-book{width:var(--flight-w);height:var(--flight-h);animation:flightMove61 1.5s var(--motion-ease) both;transform-origin:center;perspective:1200px}
+.flight-paper{border:5px double #b8a27a;border-radius:3px 8px 8px 3px;background:linear-gradient(90deg,#b4a184,#f0e3c7 12%,#f6ead1 95%,#c2ab83);box-shadow:5px 6px 0 #b8a47f,8px 11px 0 #5b3a22,0 20px 40px #0008;font:clamp(14px,2.4vw,25px) Georgia;padding:12px;overflow:hidden}
+.flight-paper i,.flight-back i{font:36px Georgia;color:#a98953;margin-top:16px}.flight-leaf{animation:flightLeaf61 1.5s var(--motion-ease) both;backface-visibility:visible;transform-style:preserve-3d;z-index:4}
+.flight-front,.flight-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:5px;overflow:hidden}.flight-front .orbit-cover{inset:0;filter:none!important;transform:none!important}.flight-back{transform:rotateY(180deg);background:linear-gradient(90deg,#f5e8cd,#dfceb0 94%,#a89273);border:5px double #ad9875;display:grid;place-content:center;box-shadow:0 12px 25px #0006}
+.flight-particles{position:absolute;inset:0;pointer-events:none}.flight-particles i{position:absolute;left:50%;top:50%;width:3px;height:3px;background:#ffe0a3;box-shadow:0 0 9px #e9bd77;border-radius:50%;opacity:0;animation:flightSpark 1s calc(var(--delay) + 350ms) both}.flight-caption{animation:flightCaption61 1.5s both;bottom:6%;font:clamp(14px,2vw,22px) Georgia}
+@keyframes flightMove61{0%{transform:translate(calc(-50% + var(--fly-x)),calc(-50% + var(--fly-y))) scale(var(--fly-scale)) rotateZ(-3deg)}38%{transform:translate(-50%,-50%) scale(1.12) rotateZ(0)}100%{transform:translate(0,-50%) scale(1.12)}}
+@keyframes flightLeaf61{0%,38%{transform:rotateY(0)}100%{transform:rotateY(-180deg)}}
+@keyframes flightAura61{0%{opacity:0}45%,100%{opacity:1}}
+@keyframes flightSpark{0%{opacity:0;transform:rotate(var(--a)) translateX(0)}30%{opacity:.85}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r))}}
+@keyframes flightCaption61{0%,20%{opacity:0;translate:0 8px}50%,100%{opacity:1;translate:0 0}}
+/* entrance: layered light, no full-white flash */
+.entry-door{transition:transform 1.85s cubic-bezier(.45,.03,.18,1),filter 1.2s;filter:brightness(.9)}.entered .entry-door{filter:brightness(1.18)}.entry-glow{transition:opacity 1s,scale 1.8s;scale:.85}.entered .entry-glow{scale:1.32;opacity:.78}.entered .entry-flash{animation:entrySoft61 2.35s both}.entered .entry-view{transform:scale(1.46);filter:brightness(1.08)}
+@keyframes entrySoft61{0%,20%,100%{opacity:0}58%{opacity:.25}}
+.atlas-hero .season-atmosphere{transition:background 1.3s ease;mask-image:linear-gradient(90deg,transparent 5%,#000 55%)}.season-atmosphere i{will-change:transform}.season-atmosphere i:nth-child(3n){filter:blur(1px)}
+.motion-offscreen .season-atmosphere i,.motion-offscreen .arch-ring,.motion-offscreen .arch-core{animation-play-state:paused!important}body.motion-hidden .season-atmosphere i,body.motion-hidden .wheel-glow,body.motion-hidden .arch-ring{animation-play-state:paused!important}
+.rank-panel,.social-card,.control-metrics>*,.control-grid>*{transition:box-shadow .3s,border-color .3s,translate .3s}.social-card:hover,.control-metrics>*:hover{translate:0 -3px;box-shadow:0 9px 24px #0003;border-color:#cba67066}.award.earned:hover{filter:brightness(1.2)}
+.world-simple .atlas-dialog[open],.world-simple .atlas-dialog[open]::backdrop,.world-simple .wheel-glow,.world-simple .world-shelf-arrive .wheel-book,.world-simple .physical-ribbon,.world-simple .season-atmosphere i{animation:none!important}.world-simple .shelf-volume,.world-simple .orbit-cover,.world-simple .social-card{transition:none!important}.world-simple .social-card:hover,.world-simple .control-metrics>*:hover{translate:none}
+@media(prefers-reduced-motion:reduce){.atlas-dialog[open],.atlas-dialog[open]::backdrop,.wheel-glow,.world-shelf-arrive .wheel-book,.physical-ribbon,.season-atmosphere i{animation:none!important}.shelf-volume,.orbit-cover,.social-card,.control-metrics>*{transition:none!important}.social-card:hover,.control-metrics>*:hover{translate:none}.shelf-button .shelf-volume:hover{transform:rotate(var(--tilt))!important}}
+
+.reader-dialog.motion-from-flight .opening-cover,.world-simple .opening-cover{display:none!important}

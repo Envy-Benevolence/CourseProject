@@ -1,0 +1,12 @@
+/* Only the active narration changes the page; printed PDF remains untouched. */
+.karaoke-waiting{visibility:hidden}
+.karaoke-word{border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:color .15s ease,background-color .15s ease;}
+.karaoke-reveal .karaoke-word:not(.karaoke-read):not(.karaoke-current){color:transparent;text-shadow:none;}
+.karaoke-highlight .karaoke-word:not(.karaoke-read):not(.karaoke-current){opacity:.52;}
+.karaoke-word.karaoke-current{color:#4b3109;background:#d5a95590;box-shadow:0 2px 0 #a77124;opacity:1;}
+.karaoke-word.karaoke-read{color:inherit;opacity:1;}
+.document-book .paper-text.karaoke-transcript{display:block;overflow:auto;scrollbar-width:thin;white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain;}
+.karaoke-choice{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.karaoke-choice select{max-width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;}
+.karaoke-note{font-size:.76rem;line-height:1.4;color:var(--muted);margin:4px 0 0;}
+@media(prefers-reduced-motion:reduce){.karaoke-word{transition:none}}

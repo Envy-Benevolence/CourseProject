@@ -1,0 +1,25 @@
+/* A stable reading area: the toolbar overlays the book rather than resizing it. */
+.reader-dialog.reader-focus [hidden]{display:none!important}
+.reader-dialog.reader-focus .reader-head{z-index:20;align-items:flex-start;gap:12px;margin-bottom:10px}
+.reader-focus-rail{flex:0 0 auto;display:flex;align-items:center;justify-content:flex-end;min-height:40px}
+.reader-focus-toggle{width:42px;min-height:40px!important;padding:8px!important;box-shadow:0 3px 18px #0003!important}
+.reader-focus-toggle svg{transition:transform .25s ease;pointer-events:none}
+.reader-focus-toggle.is-expanded svg{transform:rotate(180deg)}
+.reader-focus-stop{min-height:40px!important;gap:9px!important;padding:9px 16px!important}
+.reader-stop-symbol{display:inline-block;background:currentColor;width:10px;height:10px;border-radius:2px}
+.reader-focus-panel,.reader-focus-notice{position:absolute;z-index:25;top:calc(100% + 6px);right:0;left:0;box-sizing:border-box;padding:16px;border:1px solid #a68b6180;border-radius:14px;background:linear-gradient(135deg,#1c292c,#141d23);box-shadow:0 18px 45px #0009;animation:reader-focus-in .22s ease both;max-height:min(56dvh,440px);overflow:auto;overscroll-behavior:contain}
+.reader-focus-panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.reader-focus-panel .reader-controls{margin:8px 0}
+.reader-focus-panel .world-reader-tools{padding:6px 0}
+.reader-focus-panel .reader-bottom{margin-top:10px}
+.reader-focus-panel .wheel-tips{margin-top:8px}
+.reader-focus-panel .narration-status{padding:4px 0;color:#c7c3b6}
+.reader-focus-notice{left:auto;width:min(100%,520px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:13px}
+.reader-focus-message{flex:1 1 180px;overflow-wrap:anywhere}
+.reader-dialog.reader-focus:not(.world-fullscreen) .open-book{height:clamp(300px,65dvh,720px)}
+.reader-dialog.reader-focus .reading-desk{margin-bottom:8px}
+.reader-dialog.reader-focus.world-fullscreen .reading-desk{margin-bottom:0}
+@keyframes reader-focus-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.reader-dialog.reader-focus .reader-head{gap:8px;margin-bottom:6px}.reader-focus-panel,.reader-focus-notice{padding:10px;max-height:58dvh}.reader-dialog.reader-focus:not(.world-fullscreen) .open-book{height:clamp(290px,59dvh,570px)}}
+@media(prefers-reduced-motion:reduce){.reader-focus-panel,.reader-focus-notice{animation:none}.reader-focus-toggle svg{transition:none}}
+.world-simple .reader-focus-panel,.world-simple .reader-focus-notice{animation:none}

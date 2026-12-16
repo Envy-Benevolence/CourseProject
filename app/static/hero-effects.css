@@ -1,0 +1,14 @@
+/* Interactive hero: only decorative layers move, never the copy or controls. */
+.atlas-hero.hero-enchanted{background:#10191c;--hero-x:78%;--hero-y:50%;--hero-dx:0px;--hero-dy:0px;--hero-ax:0px;--hero-ay:0px;--hero-active:0;}
+.hero-hall-layer,.hero-light-layer,.hero-dust-layer{position:absolute;pointer-events:none;user-select:none;}
+.hero-hall-layer{inset:-22px;z-index:-3;background:url('/static/art/reading-hall.svg') center 46%/cover no-repeat;transform:translate3d(var(--hero-dx),var(--hero-dy),0);filter:brightness(calc(.94 + var(--hero-active)*.19)) saturate(1.06);}
+.atlas-hero.hero-enchanted::before{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,#0d1115 0%,#10191cdb 36%,#15222340 73%,#0d1115a6);}
+.hero-light-layer{inset:0;z-index:0;opacity:var(--hero-active);background:radial-gradient(ellipse 340px 265px at var(--hero-x) var(--hero-y),#f9cf8845 0%,#dfb77720 35%,transparent 76%),radial-gradient(ellipse 500px 390px at var(--hero-x) var(--hero-y),#f0cb8515,transparent 80%);mix-blend-mode:screen;}
+.hero-dust-layer{inset:0;width:100%;height:100%;z-index:1;}
+.hero-enchanted .atlas-arch{translate:var(--hero-ax) var(--hero-ay);opacity:calc(.85 + var(--hero-active)*.15);}
+.hero-enchanted .arch-ring{border-color:rgba(239,202,139,calc(.47 + var(--hero-active)*.29));box-shadow:0 0 calc(32px + var(--hero-active)*19px) rgba(234,195,133,calc(.09 + var(--hero-active)*.16)),inset 0 0 24px #eac38510;}
+.hero-enchanted .arch-core{filter:brightness(calc(1 + var(--hero-active)*.35));}
+.hero-enchanted .hero-counter,.hero-enchanted .hero-coordinate{z-index:2;}
+@media(max-width:900px){.hero-enchanted .atlas-arch{opacity:calc(.5 + var(--hero-active)*.15)}}
+@media(max-width:700px){.hero-enchanted .atlas-arch{opacity:calc(.25 + var(--hero-active)*.15)}}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.hero-enchanted .hero-hall-layer{transform:none;filter:none}.hero-enchanted .hero-light-layer,.hero-enchanted .hero-dust-layer{display:none}.hero-enchanted .atlas-arch{translate:none}}
